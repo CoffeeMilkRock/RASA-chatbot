@@ -1,0 +1,18 @@
+version: "3.1"
+intents:
+  - update_property_embedding
+
+entities:
+  - property_payload
+
+slots:
+property_payload:
+type: any
+influence_conversation: false
+
+responses:
+utter_ask_property_payload:
+  - text: "Please provide the property payload JSON."
+
+actions:
+  - action_update_property_embedding

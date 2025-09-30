@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Property",
+  "type": "object",
+  "properties": {
+    "id": { "type": "string" },
+    "unitId": { "type": "string" },
+    "description": { "type": ["string", "null"] },
+    "physical_features": { "type": ["object", "null"] },
+    "design_and_layout": { "type": ["object", "null"] },
+    "living_experience": { "type": ["object", "null"] },
+    "equipment_and_handover_materials": { "type": ["object", "null"] },
+    "legal_and_product_status": { "type": ["object", "null"] },
+    "property_groups": {
+      "type": ["array", "null"],
+      "items": { "type": "object" }
+    },
+    "created_at": { "type": ["string", "null"] },
+    "updated_at": { "type": ["string", "null"] }
+  },
+  "required": ["id", "unitId"]
+}

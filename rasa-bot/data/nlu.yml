@@ -1,0 +1,8 @@
+version: "3.1"
+nlu:
+- intent: update_property_embedding
+
+
+examples: |
+- Update the embedding for this property: {"id": "P123", "unitId": "U9", "description": "2BR corner unit"}
+- Recompute embedding for property id P123 unit U9

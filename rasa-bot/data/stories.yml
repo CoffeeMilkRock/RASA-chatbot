@@ -1,0 +1,6 @@
+version: "3.1"
+stories:
+  - story: update embedding happy path
+steps:
+  - intent: update_property_embedding
+  - action: action_update_property_embedding
