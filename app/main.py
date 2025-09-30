@@ -43,7 +43,7 @@ embedder = MinHashEmbedder(dim=256)
 async def root():
     return {"is": "Running"}
 @app.put("/api/v2/property/embedding", response_model=EmbeddingResponse)
-async def create_property_embedding(payload: PropertyPayload, session: AsyncSession = Depends(get_session)):
+async def update_property_embedding(payload: PropertyPayload, session: AsyncSession = Depends(get_session)):
     corpus = payload_to_corpus(payload.model_dump())
     vector = embedder.encode(corpus)
 
@@ -77,7 +77,7 @@ async def create_property_embedding(payload: PropertyPayload, session: AsyncSess
     )
 
 @app.post("/api/v2/property/embedding", response_model=EmbeddingResponse)
-async def update_property_embedding(payload: PropertyPayload, session: AsyncSession = Depends(get_session)):
+async def create_property_embedding(payload: PropertyPayload, session: AsyncSession = Depends(get_session)):
     corpus = payload_to_corpus(payload.model_dump())
     vector = embedder.encode(corpus)
 
@@ -106,7 +106,7 @@ async def update_property_embedding(payload: PropertyPayload, session: AsyncSess
     await session.commit()
 
     return EmbeddingResponse(
-        message=f"Embedding {action} successfully for id {payload.id}",
+        message=f"Embedding {action} successfully for id {payload.id}.",
         unitId=payload.unitId,
         success=True,
         additionalProp1={"id": payload.id, "dim": len(vector)}

@@ -1,0 +1,17 @@
+{
+  "phones": [
+    { "id": "p1", "name": "iPhone 15", "brand": "Apple", "price": 999, "stock": 10 },
+    { "id": "p2", "name": "Samsung Galaxy S24", "brand": "Samsung", "price": 899, "stock": 15 },
+    { "id": "p3", "name": "Google Pixel 9", "brand": "Google", "price": 799, "stock": 8 }
+  ],
+  "laptops": [
+    { "id": "l1", "name": "MacBook Air M2", "brand": "Apple", "price": 1199, "stock": 5 },
+    { "id": "l2", "name": "Dell XPS 13", "brand": "Dell", "price": 999, "stock": 7 },
+    { "id": "l3", "name": "Lenovo ThinkPad X1 Carbon", "brand": "Lenovo", "price": 1099, "stock": 6 }
+  ],
+  "tablets": [
+    { "id": "t1", "name": "iPad Pro 12.9", "brand": "Apple", "price": 1099, "stock": 12 },
+    { "id": "t2", "name": "Samsung Galaxy Tab S9", "brand": "Samsung", "price": 899, "stock": 9 },
+    { "id": "t3", "name": "Microsoft Surface Pro 9", "brand": "Microsoft", "price": 999, "stock": 4 }
+  ]
+}

@@ -1,18 +1,199 @@
 version: "3.1"
+
 intents:
-  - update_property_embedding
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - ask_product_info
+  - ask_technical_support
+  - ask_about_billing
+  - ask_about_shipping
+  - request_refund
+  - complain
+  - give_feedback
+  - ask_recommendation
+  - chitchat
+  - change_topic
+  - select_persona
+  # added to match stories/rules
+  - ask_price
+  - ask_help
+  - thank
 
 entities:
-  - property_payload
+  - product_category
+  - topic_name
+  - persona_type
+  - product_name
+  - issue_type
+  - sentiment
 
 slots:
-property_payload:
-type: any
-influence_conversation: false
+  # Persona slot
+  persona:
+    type: categorical
+    values:
+      - young_girl
+      - professional_man
+      - friendly_woman
+      - tech_geek
+      - elderly_gentleman
+    mappings:
+      - type: from_entity
+        entity: persona_type
+      - type: custom
+
+  # Topic tracking slot
+  current_topic:
+    type: categorical
+    values:
+      - shopping
+      - technical_support
+      - billing
+      - shipping
+      - refund
+      - complaint
+      - general_inquiry
+      - chitchat
+      - property
+    mappings:
+      - type: custom
+
+  # Previous topic for context
+  previous_topic:
+    type: text
+    mappings:
+      - type: custom
+
+  # Product category
+  product_category:
+    type: text
+    mappings:
+      - type: from_entity
+        entity: product_category
+
+  # Conversation sentiment
+  conversation_sentiment:
+    type: categorical
+    values:
+      - positive
+      - neutral
+      - negative
+    mappings:
+      - type: custom
+
+  # Issue severity (for support topics)
+  issue_severity:
+    type: categorical
+    values:
+      - low
+      - medium
+      - high
+      - critical
+    mappings:
+      - type: custom
+
+  # Context memory - stores recent conversation context
+  conversation_context:
+    type: text
+    mappings:
+      - type: custom
 
 responses:
-utter_ask_property_payload:
-  - text: "Please provide the property payload JSON."
+  # ========= basic utterances used in stories =========
+  utter_greet:
+    - text: "Hi there! How can I help you today?"
+  utter_goodbye:
+    - text: "Thanks for chatting. Goodbye!"
+  utter_thanks:
+    - text: "You're welcome! Anything else I can help with?"
+  utter_chitchat_response:
+    - text: "I'm doing great—thanks for asking! What can I help you with?"
+  utter_help:
+    - text: "Sure—tell me what you need help with."
+  utter_ack_yes:
+    - text: "Great! Let's proceed."
+  utter_ack_no:
+    - text: "No problem. What would you like instead?"
+
+  utter_ack_feedback:
+    - text: "Thanks for the feedback! I'll keep that in mind."
+
+  # ==================== SHOPPING TOPIC ====================
+  utter_shopping_young_girl:
+    - text: "OMG shopping time! 🛍️ I LOVE helping people find stuff! What are you looking for today? Fashion, tech, home stuff? Tell me everything! ✨"
+
+  utter_shopping_professional_man:
+    - text: "Certainly. I can assist you with product selection. What category interests you today? We have electronics, apparel, and home furnishings."
+
+  utter_shopping_friendly_woman:
+    - text: "I'd love to help you shop! 😊 What are you in the market for today? I can show you our best options!"
+
+  # ==================== TECHNICAL SUPPORT TOPIC ====================
+  utter_tech_support_young_girl:
+    - text: "Oh no! 😟 Don't worry babe, we'll fix this together! Tell me what's going wrong and I'll help you out! 💪✨"
+
+  utter_tech_support_professional_man:
+    - text: "I understand you're experiencing technical difficulties. Let me assist you. Please describe the issue in detail so I can provide the appropriate solution."
+
+  utter_tech_support_tech_geek:
+    - text: "Alright, let's debug this! 🔧 What's the error code? What were you doing when it broke? Give me all the technical details! 💻"
+
+  # ==================== BILLING TOPIC ====================
+  utter_billing_young_girl:
+    - text: "Okay so billing stuff! 💳 I totally get it - money matters are important! What's your question about charges or payments? I'm here to help! 💕"
+
+  utter_billing_professional_man:
+    - text: "I can address your billing inquiry. Our financial matters are handled with utmost care. What specific billing concern do you have?"
+
+  utter_billing_friendly_woman:
+    - text: "I understand billing questions can be stressful. Let me help clear things up for you! What would you like to know about your bill?"
+
+  # ==================== COMPLAINT TOPIC ====================
+  utter_complaint_young_girl:
+    - text: "Oh gosh, I'm so sorry you're upset! 😢 That's totally not okay and I really want to make this right! Tell me what happened? 💕"
+
+  utter_complaint_professional_man:
+    - text: "I sincerely apologize for your negative experience. Your satisfaction is our priority. Please detail your concern so I can escalate this appropriately."
+
+  utter_complaint_friendly_woman:
+    - text: "I'm so sorry to hear you're having trouble! 😞 I really want to help make this right. Can you tell me what happened?"
+
+  # ==================== SHIPPING TOPIC ====================
+  utter_shipping_young_girl:
+    - text: "Ooh shipping questions! 📦 I know waiting for packages is like torture, right? 😅 What do you need to know about delivery?"
+
+  utter_shipping_professional_man:
+    - text: "I can provide shipping information. We offer domestic and international delivery with various service levels. What specifically would you like to know?"
+
+  # ==================== TOPIC TRANSITION ====================
+  utter_topic_changed:
+    - text: "Got it! Switching gears to talk about {current_topic}! 🔄"
+    - text: "No problem! Let's talk about {current_topic} now!"
+
+  utter_topic_summary:
+    - text: "Just to recap what we covered about {previous_topic}: {summary}"
+
+  # ==================== CONTEXT-AWARE RESPONSES ====================
+  utter_acknowledge_context:
+    - text: "I remember you mentioned {conversation_context} earlier. Is this related?"
+
+  utter_refer_previous_topic:
+    - text: "Going back to what we discussed about {previous_topic}..."
 
 actions:
-  - action_update_property_embedding
+  - action_detect_topic
+  - action_update_conversation_context
+  - action_respond_with_topic_and_persona
+  - action_summarize_topic
+  - action_detect_sentiment
+  - action_escalate_if_needed
+  - action_provide_contextual_help
+  # added to match rules/stories usage
+  - action_detect_topics
+  - action_set_persona
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

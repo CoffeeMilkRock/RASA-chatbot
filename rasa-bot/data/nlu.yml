@@ -1,8 +1,275 @@
 version: "3.1"
+
 nlu:
-- intent: update_property_embedding
+# ==================== SMALL TALK ====================
+- intent: greet
+  examples: |
+    - hey
+    - hello
+    - hi
+    - good morning
+    - what's up
 
+- intent: goodbye
+  examples: |
+    - bye
+    - goodbye
+    - see you
+    - talk later
 
-examples: |
-- Update the embedding for this property: {"id": "P123", "unitId": "U9", "description": "2BR corner unit"}
-- Recompute embedding for property id P123 unit U9
+- intent: affirm
+  examples: |
+    - yes
+    - yeah
+    - correct
+    - that's right
+    - absolutely
+
+- intent: deny
+  examples: |
+    - no
+    - nope
+    - not really
+    - I don't think so
+# ==================== PROPERTY TOPIC ====================
+- intent: ask_property_info
+  examples: |
+    - show me your [properties](property_category)
+    - what [houses](property_category) do you have?
+    - I'm looking for a [condo](property_category)
+    - tell me about your properties
+    - show me your listings
+    - what locations are available?
+    - browsing for [apartments](property_category)
+    - looking for [villas](property_category)
+# ==================== SHOPPING TOPIC ====================
+- intent: ask_product_info
+  examples: |
+    - show me your [laptops](product_category)
+    - what [phones](product_category) do you have?
+    - I'm looking for a [camera](product_category)
+
+    - browsing for [tablets](product_category)
+    - looking for [shoes](product_category)
+
+- intent: ask_recommendation
+  examples: |
+    - what do you recommend?
+    - suggest something for me
+    - what's best for gaming?
+    - recommend a good [laptop](product_category)
+    - what should I buy?
+    - help me choose
+    - what's popular?
+    - your top products?
+
+- intent: ask_price
+  examples: |
+    - how much is the [laptop](product_category)?
+    - what's the price?
+    - cost of [phone](product_category)?
+    - pricing for [headphones](product_category)
+    - how expensive?
+    - what does it cost?
+
+# ==================== TECHNICAL SUPPORT TOPIC ====================
+- intent: ask_technical_support
+  examples: |
+    - my [laptop](product_category) is not working
+    - I'm getting an error message
+    - the [phone](product_category) keeps crashing
+    - technical problem with my order
+    - device won't turn on
+    - software issue
+    - app keeps freezing
+    - getting error code 404
+    - my [tablet](product_category) is broken
+    - help fix my [camera](product_category)
+    - bluetooth not working
+    - screen is black
+    - won't connect to wifi
+
+# ==================== BILLING TOPIC ====================
+- intent: ask_about_billing
+  examples: |
+    - question about my bill
+    - I was charged twice
+    - why is my invoice so high?
+    - billing issue
+    - wrong amount charged
+    - payment problem
+    - credit card was charged incorrectly
+    - I don't understand this charge
+    - invoice question
+    - can you explain my bill?
+    - payment not processed
+    - need receipt
+
+# ==================== SHIPPING TOPIC ====================
+- intent: ask_about_shipping
+  examples: |
+    - where is my package?
+    - when will my order arrive?
+    - track my shipment
+    - delivery status
+    - shipping information
+    - how long for delivery?
+    - has my order shipped?
+    - tracking number
+    - my package is late
+    - delivery time?
+
+# ==================== REFUND TOPIC ====================
+- intent: request_refund
+  examples: |
+    - I want a refund
+    - return this product
+    - give me my money back
+    - can I get a refund?
+    - I want to return my order
+    - refund policy
+    - how do I return this?
+    - cancel my order and refund
+    - I changed my mind
+    - this doesn't work, refund please
+
+# ==================== COMPLAINT TOPIC ====================
+- intent: complain
+  examples: |
+    - this is terrible
+    - I'm very disappointed
+    - worst experience ever
+    - this is unacceptable
+    - I'm not happy with this
+    - your service is awful
+    - I want to file a complaint
+    - this is ridiculous
+    - very poor quality
+    - I'm angry about this
+    - terrible customer service
+    - this is a joke
+
+# ==================== FEEDBACK TOPIC ====================
+- intent: give_feedback
+  examples: |
+    - I have some feedback
+    - here's my opinion
+    - I'd like to share my experience
+    - suggestion for improvement
+    - you should know that
+    - just wanted to say
+    - my thoughts on this
+
+# ==================== CHITCHAT TOPIC ====================
+- intent: chitchat
+  examples: |
+    - how are you?
+    - nice weather today
+    - what's your favorite color?
+    - tell me a joke
+    - are you having a good day?
+    - what do you think about sports?
+    - do you like music?
+    - where are you from?
+
+# ==================== TOPIC MANAGEMENT ====================
+- intent: change_topic
+  examples: |
+    - let's talk about something else
+    - can we change the subject?
+    - different topic please
+    - I want to ask about something else
+    - moving on
+    - new question
+    - forget that, I need help with
+    - actually, I want to know about
+
+- intent: select_persona
+  examples: |
+    - talk like a [young girl](persona_type)
+    - be more [professional](persona_type)
+    - change to [friendly woman](persona_type)
+    - I prefer [tech geek](persona_type) style
+    - switch to [elderly gentleman](persona_type)
+
+# --- add at end of nlu.yml ---
+- intent: ask_help
+  examples: |
+    - I need help
+    - can you help me?
+    - please help
+    - I need some assistance
+    - what can you do?
+
+- intent: thank
+  examples: |
+    - thanks
+    - thank you
+    - appreciate it
+    - many thanks
+    - thanks a lot
+
+# ==================== LOOKUPS / SYNONYMS / REGEX ====================
+# (Replace invalid `- entity:` blocks with lookups)
+
+- lookup: product_category
+  examples: |
+    - laptop
+    - computer
+    - phone
+    - smartphone
+    - tablet
+    - ipad
+    - camera
+    - headphones
+    - earbuds
+    - speaker
+    - watch
+    - smartwatch
+    - tv
+    - monitor
+    - keyboard
+    - mouse
+    - shirt
+    - pants
+    - shoes
+    - jacket
+    - dress
+
+- lookup: topic_name
+  examples: |
+    - shopping
+    - technical support
+    - billing
+    - shipping
+    - refund
+
+- lookup: issue_type
+  examples: |
+    - not working
+    - broken
+    - error
+    - crashed
+    - frozen
+    - slow
+
+- synonym: laptop
+  examples: |
+    - computer
+    - notebook
+    - PC
+
+- synonym: phone
+  examples: |
+    - smartphone
+    - mobile
+    - cell phone
+
+- synonym: tablet
+  examples: |
+    - ipad
+    - tab
+
+- regex: order_number
+  examples: |
+    - [A-Z]{2}\d{6,8}

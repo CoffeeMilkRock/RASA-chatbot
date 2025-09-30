@@ -1,6 +1,232 @@
 version: "3.1"
+
 stories:
-  - story: update embedding happy path
-steps:
-  - intent: update_property_embedding
-  - action: action_update_property_embedding
+# ==================== PROPERTY TOPIC ====================
+- story: property inquiry
+  steps:
+  - intent: ask_property_info
+  - action: action_detect_topic
+  - slot_was_set:
+    - current_topic: property
+  - action: action_update_conversation_context
+  - action: action_respond_with_topic_and_persona
+# ==================== SHOPPING TOPIC FLOWS ====================
+- story: shopping inquiry - young girl persona
+  steps:
+  - slot_was_set:
+    - persona: young_girl
+  - intent: ask_product_info
+  - action: action_detect_topic
+  - action: action_update_conversation_context
+  - action: action_respond_with_topic_and_persona
+  - intent: ask_price
+  - action: action_respond_with_topic_and_persona
+  - intent: ask_recommendation
+  - action: action_respond_with_topic_and_persona
+
+- story: shopping with product category
+  steps:
+  - intent: ask_product_info
+    entities:
+    - product_category: laptop
+  - action: action_detect_topic
+  - slot_was_set:
+    - current_topic: shopping
+  - action: action_update_conversation_context
+  - action: action_respond_with_topic_and_persona
+
+# ==================== TECHNICAL SUPPORT FLOWS ====================
+- story: technical support - detect and respond
+  steps:
+  - slot_was_set:
+    - persona: tech_geek
+  - intent: ask_technical_support
+  - action: action_detect_topic
+  - slot_was_set:
+    - current_topic: technical_support
+  - action: action_detect_sentiment
+  - action: action_update_conversation_context
+  - action: action_respond_with_topic_and_persona
+
+- story: technical issue with escalation
+  steps:
+  - intent: ask_technical_support
+  - action: action_detect_topic
+  - action: action_detect_sentiment
+  - slot_was_set:
+    - conversation_sentiment: negative
+  - action: action_respond_with_topic_and_persona
+  - intent: complain
+  - action: action_detect_sentiment
+  - action: action_escalate_if_needed
+
+# ==================== BILLING TOPIC FLOWS ====================
+- story: billing inquiry - professional persona
+  steps:
+  - slot_was_set:
+    - persona: professional_man
+  - intent: ask_about_billing
+  - action: action_detect_topic
+  - slot_was_set:
+    - current_topic: billing
+  - action: action_update_conversation_context
+  - action: action_respond_with_topic_and_persona
+
+- story: billing complaint with escalation
+  steps:
+  - intent: ask_about_billing
+  - action: action_detect_topic
+  - action: action_detect_sentiment
+  - slot_was_set:
+    - conversation_sentiment: negative
+  - action: action_respond_with_topic_and_persona
+  - intent: complain
+  - action: action_escalate_if_needed
+
+# ==================== COMPLAINT HANDLING ====================
+- story: complaint - empathetic response
+  steps:
+  - slot_was_set:
+    - persona: friendly_woman
+  - intent: complain
+  - action: action_detect_topic
+  - slot_was_set:
+    - current_topic: complaint
+  - action: action_detect_sentiment
+  - slot_was_set:
+    - conversation_sentiment: negative
+  - action: action_respond_with_topic_and_persona
+  - action: action_escalate_if_needed
+
+# ==================== TOPIC SWITCHING ====================
+- story: switch from shopping to technical support
+  steps:
+  - slot_was_set:
+    - current_topic: shopping
+  - intent: ask_product_info
+  - action: action_respond_with_topic_and_persona
+  - intent: ask_technical_support
+  - action: action_detect_topic
+  - slot_was_set:
+    - current_topic: technical_support
+    - previous_topic: shopping
+  - action: action_respond_with_topic_and_persona
+
+- story: switch from billing to refund
+  steps:
+  - slot_was_set:
+    - current_topic: billing
+  - intent: ask_about_billing
+  - action: action_respond_with_topic_and_persona
+  - intent: request_refund
+  - action: action_detect_topic
+  - slot_was_set:
+    - current_topic: refund
+    - previous_topic: billing
+  - action: action_respond_with_topic_and_persona
+
+- story: explicit topic change
+  steps:
+  - slot_was_set:
+    - current_topic: shopping
+  - intent: change_topic
+  - action: action_summarize_topic
+  - intent: ask_about_shipping
+  - action: action_detect_topic
+  - slot_was_set:
+    - current_topic: shipping
+  - action: action_respond_with_topic_and_persona
+
+# ==================== CONTEXT-AWARE CONVERSATIONS ====================
+- story: multi-topic conversation with context
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: ask_product_info
+    entities:
+    - product_category: laptop
+  - action: action_detect_topic
+  - action: action_update_conversation_context
+  - slot_was_set:
+    - current_topic: shopping
+    - conversation_context: "shopping: laptop"
+  - action: action_respond_with_topic_and_persona
+  - intent: ask_price
+  - action: action_respond_with_topic_and_persona
+  - intent: ask_technical_support
+  - action: action_detect_topic
+  - slot_was_set:
+    - current_topic: technical_support
+    - previous_topic: shopping
+  - action: action_respond_with_topic_and_persona
+
+- story: returning to previous topic
+  steps:
+  - slot_was_set:
+    - current_topic: technical_support
+    - previous_topic: shopping
+    - conversation_context: "shopping: laptop"
+  - intent: ask_product_info
+  - action: action_detect_topic
+  - slot_was_set:
+    - current_topic: shopping
+  - action: action_respond_with_topic_and_persona
+
+# ==================== FULL JOURNEY WITH MULTIPLE TOPICS ====================
+- story: complete customer journey
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: select_persona
+  - action: action_set_persona
+  - slot_was_set:
+    - persona: friendly_woman
+  - intent: ask_product_info
+  - action: action_detect_topic
+  - action: action_update_conversation_context
+  - action: action_respond_with_topic_and_persona
+  - intent: ask_recommendation
+  - action: action_respond_with_topic_and_persona
+  - intent: ask_about_shipping
+  - action: action_detect_topic
+  - action: action_respond_with_topic_and_persona
+  - intent: ask_about_billing
+  - action: action_detect_topic
+  - action: action_respond_with_topic_and_persona
+  - intent: thank
+  - action: utter_thanks
+  - intent: goodbye
+  - action: utter_goodbye
+
+# ==================== NEGATIVE SENTIMENT HANDLING ====================
+- story: negative experience with proper handling
+  steps:
+  - intent: ask_technical_support
+  - action: action_detect_topic
+  - action: action_detect_sentiment
+  - action: action_respond_with_topic_and_persona
+  - intent: complain
+  - action: action_detect_topic
+  - action: action_detect_sentiment
+  - slot_was_set:
+    - conversation_sentiment: negative
+  - action: action_respond_with_topic_and_persona
+  - action: action_escalate_if_needed
+  - slot_was_set:
+    - issue_severity: high
+
+# ==================== CHITCHAT WITH TOPIC AWARENESS ====================
+- story: chitchat then back to business
+  steps:
+  - slot_was_set:
+    - current_topic: shopping
+  - intent: chitchat
+  - action: action_detect_topic
+  - slot_was_set:
+    - current_topic: chitchat
+  - action: utter_chitchat_response
+  - intent: ask_product_info
+  - action: action_detect_topic
+  - slot_was_set:
+    - current_topic: shopping
+  - action: action_respond_with_topic_and_persona
